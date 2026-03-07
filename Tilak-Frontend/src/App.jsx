@@ -70,7 +70,7 @@ export default function App() {
           setLangProgress(session.langProgress || { hindi: emptyProgress(), telugu: emptyProgress() });
           setScreen('levels');
         }
-      } catch {}
+      } catch { }
     }
   }, []);
 
@@ -184,7 +184,7 @@ export default function App() {
           roundsPlayed: totalRoundsRef.current,
           correct: updatedCorrect,
           wrong: totalRoundsRef.current - updatedCorrect,
-        }).catch(() => {});
+        }).catch(() => { });
       }
 
       setScreen('levelComplete');
@@ -245,9 +245,12 @@ export default function App() {
 
       setTimeout(() => {
         setShowWrong(false);
-        if (lives > 1 || !currentLevel.penalty) {
-          advanceRound(false);
-        }
+        setLives(currentLives => {
+          if (currentLives > 0 || !currentLevel.penalty) {
+            advanceRound(false);
+          }
+          return currentLives; // read-only — don't change the value
+        });
       }, 900);
     }
   }, [disabled, streak, bestStreak, currentLevel, lives, advanceRound]);
@@ -264,7 +267,7 @@ export default function App() {
   const handleChangeLanguage = useCallback(async (lang) => {
     setLanguage(lang);
     if (playerId) {
-      apiUpdateLanguage(playerId, lang).catch(() => {});
+      apiUpdateLanguage(playerId, lang).catch(() => { });
     }
     const session = JSON.parse(localStorage.getItem('akshara_session') || '{}');
     localStorage.setItem('akshara_session', JSON.stringify({ ...session, language: lang }));

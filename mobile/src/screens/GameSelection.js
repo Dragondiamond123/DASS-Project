@@ -25,6 +25,13 @@ export default function GameSelection({ navigation, route }) {
       description: 'Pop the balloon with correct letter',
       color: '#FF6B6B',
       screen: 'BalloonSelection'
+    },
+    {
+      id: 'akshara',
+      title: '🧙‍♂️ Akshara Magic Lab',
+      description: 'Build syllables, learn words — 8 progressive levels!',
+      color: '#a855f7',
+      screen: 'AksharaLevelSelect'
     }
   ];
 

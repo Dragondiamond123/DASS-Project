@@ -12,6 +12,8 @@ import Lessons from './src/screens/Lessons';
 import MarsLevelSelection from './src/screens/MarsLevelSelection';
 import MarsGame from './src/screens/MarsGame';
 import Results from './src/screens/Results';
+import AksharaLevelSelect from './src/screens/AksharaLevelSelect';
+import AksharaGame from './src/screens/AksharaGame';
 
 const Stack = createNativeStackNavigator();
 
@@ -35,6 +37,8 @@ export default function App() {
         <Stack.Screen name="MarsLevelSelection" component={MarsLevelSelection} />
         <Stack.Screen name="MarsGame" component={MarsGame} />
         <Stack.Screen name="Results" component={Results} />
+        <Stack.Screen name="AksharaLevelSelect" component={AksharaLevelSelect} />
+        <Stack.Screen name="AksharaGame" component={AksharaGame} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -138,6 +138,9 @@ router.post('/seed', adminOnly, async (req, res) => {
       { id: 'sha', symbol: 'श', name: 'sha', stage: 2, levelIntroduced: 4 },
       { id: 'ta1', symbol: 'ट', name: 'Ta',  stage: 3, levelIntroduced: 8 },
       { id: 'da1', symbol: 'ड', name: 'Da',  stage: 3, levelIntroduced: 8 },
+      { id: 'tha', symbol: 'थ', name: 'tha', stage: 2, levelIntroduced: 4 },
+      { id: 'dha', symbol: 'ध', name: 'dha', stage: 2, levelIntroduced: 4 },
+      { id: 'bha', symbol: 'भ', name: 'bha', stage: 2, levelIntroduced: 4 },
     ];
     const hindiWordsData = [
       { combined: 'आम',    parts: ['आम'],       meaning: 'mango',    emoji: '🥭', category: 'nature',  keyIdx: 0, keyMatra: 'aa', keyCons: 'ma', levelIntroduced: 5 },

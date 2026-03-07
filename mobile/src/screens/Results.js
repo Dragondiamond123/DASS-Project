@@ -12,7 +12,7 @@ import axios from 'axios';
 import { API_BASE_URL } from '../config';
 
 export default function Results({ navigation, route }) {
-  const { score, totalQuestions, language, level, gameType, correctAnswers } = route.params;
+  const { score, totalQuestions, language, level, gameType, correctAnswers, alreadySaved } = route.params;
 
   const safeTotal = Math.max(totalQuestions || correctAnswers || 1, 1);
   const safeCorrect = correctAnswers || 0;
@@ -25,6 +25,7 @@ export default function Results({ navigation, route }) {
   }, []);
 
   const saveScore = async () => {
+    if (alreadySaved) return;
     try {
       const userId = await AsyncStorage.getItem('userId');
       if (!userId) return;
@@ -35,6 +36,8 @@ export default function Results({ navigation, route }) {
         gameType: gameType || 'quiz',
         language,
         level: level || 1,
+        correctAnswers: safeCorrect,
+        totalQuestions: safeTotal,
       });
     } catch (error) {
       console.error('Error saving score:', error);

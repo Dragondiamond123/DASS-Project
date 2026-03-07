@@ -120,14 +120,19 @@ export default function Quiz({ navigation, route }) {
         language,
         level: parseInt(level),
         score: finalScore,
+        correctAnswers: finalScore,
+        totalQuestions: quiz.questions.length,
         answers: finalAnswers
       });
 
       navigation.navigate('Results', {
         score: finalScore,
+        correctAnswers: finalScore,
         totalQuestions: quiz.questions.length,
+        gameType: 'quiz',
         language,
-        level
+        level,
+        alreadySaved: true
       });
     } catch (error) {
       console.error('Error submitting score:', error);

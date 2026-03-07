@@ -269,7 +269,8 @@ export default function BalloonGame({ navigation, route }) {
         correctAnswers: finalCorrectAnswers,
         gameType: 'balloon',
         language,
-        level
+        level,
+        alreadySaved: true
       });
     } catch (error) {
       console.error('Error saving score:', error);
@@ -279,7 +280,8 @@ export default function BalloonGame({ navigation, route }) {
         correctAnswers: finalCorrectAnswers,
         gameType: 'balloon',
         language,
-        level
+        level,
+        alreadySaved: true
       });
     }
   };
