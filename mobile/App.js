@@ -49,6 +49,9 @@ import SwaraGame from './src/screens/SwaraGame';
 import CrosswordHub from './src/screens/CrosswordHub';
 import CrosswordGame from './src/screens/CrosswordGame';
 import ConsonantQuiz from './src/screens/ConsonantQuiz';
+import MissingMatraFill from './src/screens/MissingMatraFill';
+import StoryTimeGame from './src/screens/StoryTimeGame';
+import FillStoryGame from './src/screens/FillStoryGame';
 
 const Stack = createNativeStackNavigator();
 
@@ -91,6 +94,9 @@ export default function App() {
         <Stack.Screen name="CrosswordHub" component={CrosswordHub} />
         <Stack.Screen name="CrosswordGame" component={CrosswordGame} />
         <Stack.Screen name="ConsonantQuiz" component={ConsonantQuiz} />
+        <Stack.Screen name="MissingMatraFill" component={MissingMatraFill} />
+        <Stack.Screen name="StoryTimeGame" component={StoryTimeGame} />
+        <Stack.Screen name="FillStoryGame" component={FillStoryGame} />
       </Stack.Navigator>
     </NavigationContainer>
     </ErrorBoundary>

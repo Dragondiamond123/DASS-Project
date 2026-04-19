@@ -119,6 +119,36 @@ const GAMES = [
     category: 'Letters',
     special: true,
   },
+  {
+    id: 'missing-matra',
+    title: 'Missing Matra Fill',
+    emoji: '🔤',
+    description: 'A matra is missing from the word — can you spot and fill it in? 3 levels of fun!',
+    color: '#ec4899',
+    screen: 'MissingMatraFill',
+    category: 'Matras',
+    special: true,
+  },
+  {
+    id: 'fill-story',
+    title: 'Fill the Story',
+    emoji: '📝',
+    description: 'Fill blanks in funny stories with the right words! Read & hear the complete tale.',
+    color: '#f472b6',
+    screen: 'FillStoryGame',
+    category: 'Stories',
+    special: true,
+  },
+  {
+    id: 'story-time',
+    title: 'Story Time Quiz',
+    emoji: '📖',
+    description: 'Read popular short stories and answer fun questions to test your understanding!',
+    color: '#e91e63',
+    screen: 'StoryTimeGame',
+    category: 'Reading',
+    special: true,
+  },
 ];
 
 export default function GameHub({ navigation }) {
