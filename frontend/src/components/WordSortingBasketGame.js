@@ -295,6 +295,18 @@ export default function WordSortingBasketGame() {
 
       <main className="wsb-board-wrap">
         <section ref={boardRef} className="wsb-board">
+          {(loading || words.length === 0) && (
+            <div className="wsb-board-placeholder" aria-live="polite">
+              <div className="wsb-board-placeholder-card">
+                <span className="wsb-board-placeholder-kicker">Word Sorting Basket</span>
+                <h2>Preparing your word tiles</h2>
+                <p>
+                  Keep this space ready while the matching words load into the board.
+                </p>
+              </div>
+            </div>
+          )}
+
           <div className="wsb-stars" />
           <div className="wsb-grid" />
 

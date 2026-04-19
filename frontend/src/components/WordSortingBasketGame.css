@@ -116,6 +116,49 @@
   touch-action: none;
 }
 
+.wsb-board-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wsb-board-placeholder-card {
+  max-width: 420px;
+  padding: 24px 26px;
+  border-radius: 24px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 18px 38px rgba(0,0,0,0.22);
+  backdrop-filter: blur(12px);
+}
+
+.wsb-board-placeholder-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #fbbf24;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.wsb-board-placeholder-card h2 {
+  margin: 0;
+  color: #fff7ed;
+  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+}
+
+.wsb-board-placeholder-card p {
+  margin: 10px 0 0;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
 .wsb-drop-zone {
   position: absolute;
   left: 20px;
