@@ -348,6 +348,7 @@ export default function WordJumbleGame() {
   // ---- Render: Game ----
   const progress = (currentIdx / TOTAL_SENTENCES) * 100;
   const currentSentence = gameData.sentences[currentIdx];
+  const sentenceWords = currentSentence.originalSentence.split(' ');
 
   return (
     <div className="wjg-root">
@@ -427,6 +428,18 @@ export default function WordJumbleGame() {
 
       {/* Game Board — free floating words */}
       <div className="wjg-board" ref={boardRef}>
+        <div
+          className="wjg-answer-strip"
+          aria-label="Answer placeholders"
+          style={{ gridTemplateColumns: `repeat(${sentenceWords.length}, minmax(0, 1fr))` }}
+        >
+          {sentenceWords.map((_, index) => (
+            <div key={index} className="wjg-answer-slot">
+              <span className="wjg-answer-slot-label">{index + 1}</span>
+            </div>
+          ))}
+        </div>
+
         {words.map(word => {
           const isDragging = draggingId === word.id;
           return (

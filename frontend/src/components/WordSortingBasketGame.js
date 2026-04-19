@@ -379,7 +379,6 @@ export default function WordSortingBasketGame() {
                 }}
                 onContextMenu={(event) => event.preventDefault()}
               >
-                <span className="wsb-word-emoji">{word.emoji || '🔤'}</span>
                 <span className="wsb-word-text">{word.word}</span>
               </motion.button>
             );

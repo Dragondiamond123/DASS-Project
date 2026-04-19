@@ -221,6 +221,35 @@
   min-height: 340px;
 }
 
+.wjg-answer-strip {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 14px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.wjg-answer-slot {
+  min-height: 56px;
+  border: 2px dashed rgba(165,180,252,0.35);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wjg-answer-slot-label {
+  color: rgba(255,255,255,0.35);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
 /* ===== Floating Word Bubble ===== */
 .wjg-word {
   position: absolute;
@@ -426,6 +455,7 @@
 /* ===== Responsive ===== */
 @media (max-width: 600px) {
   .wjg-board { margin: 8px 10px; min-height: 280px; }
+  .wjg-answer-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wjg-word-text { font-size: 14px; }
   .wjg-word { padding: 10px 16px; }
   .wjg-game-title { font-size: 16px; }
