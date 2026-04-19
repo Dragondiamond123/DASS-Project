@@ -48,6 +48,7 @@ import WordJumbleGame from './src/screens/WordJumbleGame';
 import SwaraGame from './src/screens/SwaraGame';
 import CrosswordHub from './src/screens/CrosswordHub';
 import CrosswordGame from './src/screens/CrosswordGame';
+import ConsonantQuiz from './src/screens/ConsonantQuiz';
 
 const Stack = createNativeStackNavigator();
 
@@ -89,6 +90,7 @@ export default function App() {
         <Stack.Screen name="WordJumbleGame" component={WordJumbleGame} />
         <Stack.Screen name="CrosswordHub" component={CrosswordHub} />
         <Stack.Screen name="CrosswordGame" component={CrosswordGame} />
+        <Stack.Screen name="ConsonantQuiz" component={ConsonantQuiz} />
       </Stack.Navigator>
     </NavigationContainer>
     </ErrorBoundary>

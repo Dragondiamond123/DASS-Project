@@ -109,6 +109,16 @@ const GAMES = [
     category: 'Puzzles',
     special: true,
   },
+  {
+    id: 'consonant',
+    title: 'Consonant Quiz',
+    emoji: '🧸',
+    description: 'Listen to audio, see the letter, and match the correct sound!',
+    color: '#06d6a0',
+    screen: 'ConsonantQuiz',
+    category: 'Letters',
+    special: true,
+  },
 ];
 
 export default function GameHub({ navigation }) {
