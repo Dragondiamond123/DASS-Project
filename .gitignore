@@ -13,5 +13,11 @@ venv/
 Thumbs.db
 
 node_modules/
-mobile/node_modules/
+.env
+dist/
+build/
+.cache/
+.expo/
+android/build/
+ios/build/
 
