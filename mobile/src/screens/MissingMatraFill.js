@@ -20,7 +20,7 @@ const MATRA_SYMBOLS = {
   'e': 'े', 'ai': 'ै', 'o': 'ो', 'au': 'ौ'
 };
 
-export default function MissingMatraFill({ navigation }) {
+export default function MissingMatraFill({ navigation, route }) {
   const [levels, setLevels] = useState([]);
   const [selectedLevel, setSelectedLevel] = useState(null);
   const [words, setWords] = useState([]);
@@ -111,6 +111,14 @@ export default function MissingMatraFill({ navigation }) {
           setCurrentIndex(prev => prev + 1);
           generateOptions(words[currentIndex + 1], selectedLevel);
         } else {
+          navigation.navigate('Results', {
+            score,
+            totalQuestions: words.length,
+            language: route.params?.language || 'hindi',
+            level: selectedLevel.level,
+            gameType: 'missing-matra',
+            correctAnswers: score / selectedLevel.pointsPerCorrect
+          });
           setGameOver(true);
         }
       }, 1500);

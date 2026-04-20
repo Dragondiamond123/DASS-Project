@@ -1,0 +1,199 @@
+.stroke-recorder {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #333;
+  font-family: sans-serif;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.recorder-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.recorder-header h2 {
+  color: #312e81;
+  margin-bottom: 5px;
+}
+
+.recorder-layout {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.recorder-left {
+  flex: 1;
+  min-width: 300px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.recorder-right {
+  flex: 1;
+  min-width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.control-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.control-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #475569;
+}
+
+.control-group input {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.canvas-container {
+  position: relative;
+  width: 250px;
+  height: 300px;
+  margin: 0 auto;
+  border: 2px dashed #cbd5e1;
+  background: #f1f5f9;
+  touch-action: none; /* Prevent scrolling while drawing */
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.drawing-svg {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.bg-text {
+  font-size: 140px;
+  font-weight: 700;
+  fill: #e2e8f0;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  user-select: none;
+}
+
+.drawn-path {
+  fill: none;
+  stroke: #3b82f6;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.active-path {
+  fill: none;
+  stroke: #ef4444;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn.undo {
+  background: #f59e0b;
+  color: white;
+}
+
+.btn.clear {
+  background: #ef4444;
+  color: white;
+}
+
+.btn.copy {
+  background: #10b981;
+  color: white;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.config-panel, .json-panel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.json-panel h3 {
+  margin-top: 0;
+}
+
+.stroke-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.stroke-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.stroke-id {
+  font-weight: bold;
+  color: #3b82f6;
+  width: 25px;
+}
+
+.stroke-item input, .stroke-item select {
+  padding: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+}
+
+.stroke-item input {
+  flex: 1;
+}
+
+.json-output {
+  width: 100%;
+  height: 250px;
+  font-family: monospace;
+  font-size: 13px;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #a5b4fc;
+  resize: vertical;
+}

@@ -25,6 +25,20 @@ export default function GameSelection({ navigation, route }) {
       description: 'Pop the balloon with correct letter',
       color: '#FF6B6B',
       screen: 'BalloonSelection'
+    },
+    {
+      id: 'whack',
+      title: '🔨 Whack-a-Letter',
+      description: 'Hit the correct letters quickly',
+      color: '#9b59b6',
+      screen: 'WhackSelection'
+    },
+    {
+      id: 'missing-matra',
+      title: '🔤 Missing Matra',
+      description: 'Fill in the missing matra correctly',
+      color: '#f39c12',
+      screen: 'MissingMatraFill'
     }
   ];
 

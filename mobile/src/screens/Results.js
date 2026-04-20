@@ -20,6 +20,7 @@ export default function Results({ navigation, route }) {
   const isWhackGame = gameType === 'whack';
   const isBubbleShooterGame = gameType === 'bubble-shooter';
   const isWordSortingGame = gameType === 'word-sorting-basket';
+  const isMissingMatraGame = gameType === 'missing-matra';
 
   const correctCount = correctAnswers !== undefined ? correctAnswers : score;
   const totalQuestionsValue = totalQuestions || correctCount || 1;
@@ -185,9 +186,9 @@ export default function Results({ navigation, route }) {
 
                 <TouchableOpacity
                   style={styles.secondaryBtn}
-                  onPress={() => navigation.navigate('MarsLevelSelection', { language })}
+                  onPress={() => navigation.navigate('PlanetHome', { language })}
                 >
-                  <Text style={styles.secondaryBtnText}>🏠 Back to Mars</Text>
+                  <Text style={styles.secondaryBtnText}>🏠 Back to Home</Text>
                 </TouchableOpacity>
               </>
             )}
@@ -290,6 +291,24 @@ export default function Results({ navigation, route }) {
                   onPress={() => navigation.navigate('GameHub')}
                 >
                   <Text style={styles.secondaryBtnText}>🏠 Back to Games</Text>
+                </TouchableOpacity>
+              </>
+            )}
+
+            {/* Missing Matra Fill buttons */}
+            {isMissingMatraGame && (
+              <>
+                <TouchableOpacity
+                  style={styles.primaryBtn}
+                  onPress={() => navigation.navigate('MissingMatraFill', { language })}
+                >
+                  <Text style={styles.primaryBtnText}>🔄 Play Again</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.secondaryBtn}
+                  onPress={() => navigation.navigate('PlanetHome', { language })}
+                >
+                  <Text style={styles.secondaryBtnText}>🏠 Back to Home</Text>
                 </TouchableOpacity>
               </>
             )}
