@@ -52,6 +52,7 @@ import ConsonantQuiz from './src/screens/ConsonantQuiz';
 import MissingMatraFill from './src/screens/MissingMatraFill';
 import StoryTimeGame from './src/screens/StoryTimeGame';
 import FillStoryGame from './src/screens/FillStoryGame';
+import TraceVowelGame from './src/screens/TraceVowelGame';
 
 const Stack = createNativeStackNavigator();
 
@@ -97,6 +98,7 @@ export default function App() {
         <Stack.Screen name="MissingMatraFill" component={MissingMatraFill} />
         <Stack.Screen name="StoryTimeGame" component={StoryTimeGame} />
         <Stack.Screen name="FillStoryGame" component={FillStoryGame} />
+        <Stack.Screen name="TraceVowelGame" component={TraceVowelGame} />
       </Stack.Navigator>
     </NavigationContainer>
     </ErrorBoundary>

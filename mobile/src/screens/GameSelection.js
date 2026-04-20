@@ -39,6 +39,13 @@ export default function GameSelection({ navigation, route }) {
       description: 'Fill in the missing matra correctly',
       color: '#f39c12',
       screen: 'MissingMatraFill'
+    },
+    {
+      id: 'trace-vowel',
+      title: '✍️ Trace Swara',
+      description: 'Learn exactly how to write vowels',
+      color: '#27ae60',
+      screen: 'TraceVowelGame'
     }
   ];
 

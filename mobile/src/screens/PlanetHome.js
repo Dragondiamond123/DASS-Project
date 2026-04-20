@@ -88,6 +88,10 @@ export default function PlanetHome({ route, navigation }) {
                 <Text style={styles.scoreLabel}>🔤 Missing Matra:</Text>
                 <Text style={styles.scoreVal}>{totalScore.gameTypeTotals?.['missing-matra'] || 0} pts</Text>
               </View>
+              <View style={styles.scoreRow}>
+                <Text style={styles.scoreLabel}>✍️ Trace Swara:</Text>
+                <Text style={styles.scoreVal}>{totalScore.gameTypeTotals?.['trace-vowel'] || 0} pts</Text>
+              </View>
             </View>
             <Text style={styles.gamesPlayed}>Games Played: {totalScore.gamesPlayed?.total || 0}</Text>
           </View>
