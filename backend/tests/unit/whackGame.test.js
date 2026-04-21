@@ -5,7 +5,11 @@ const whackGameRouter = require('../../routes/whackGame');
 
 jest.mock('../../config/db', () => ({ connectDB: jest.fn() }));
 jest.mock('../../models/Game');
+jest.mock('../../models/Score');
+jest.mock('../../models/Progress');
 const Game = require('../../models/Game');
+const Score = require('../../models/Score');
+const Progress = require('../../models/Progress');
 
 describe('Whack Game Routes - Unit Tests', () => {
   let app;
@@ -110,6 +114,44 @@ describe('Whack Game Routes - Unit Tests', () => {
         .get('/api/whack/hindi/99');
 
       expect(response.status).toBe(404);
+    });
+  });
+
+  // ── POST /score — Submit score ──────────────────────────────────────────
+  describe('POST /api/whack/score', () => {
+    test('should save score and mark passed when no penalties and score >= 10', async () => {
+      Score.mockImplementation(() => ({ save: jest.fn().mockResolvedValue({}) }));
+      Progress.findOne = jest.fn().mockResolvedValue(null);
+      Progress.mockImplementation(() => ({ save: jest.fn().mockResolvedValue({}), totalScore: 0, updatedAt: null }));
+
+      const res = await request(app)
+        .post('/api/whack/score')
+        .send({ userId: 'u1', gameId: 'w-1', language: 'hindi', level: 1, score: 15, penalties: 0 });
+
+      expect(res.status).toBe(200);
+      expect(res.body.success).toBe(true);
+      expect(res.body.passed).toBe(true);
+    });
+
+    test('should save score but not update progress when player has penalties', async () => {
+      Score.mockImplementation(() => ({ save: jest.fn().mockResolvedValue({}) }));
+
+      const res = await request(app)
+        .post('/api/whack/score')
+        .send({ userId: 'u1', gameId: 'w-1', language: 'hindi', level: 1, score: 10, penalties: 2 });
+
+      expect(res.status).toBe(200);
+      expect(res.body.passed).toBe(false);
+      expect(Progress.findOne).not.toHaveBeenCalled();
+    });
+
+    test('should return 400 when userId or score is missing', async () => {
+      const res = await request(app)
+        .post('/api/whack/score')
+        .send({ gameId: 'w-1' });
+
+      expect(res.status).toBe(400);
+      expect(res.body.error).toBe('Missing required fields');
     });
   });
 });
