@@ -26,6 +26,16 @@ const MissingMatraFill = () => {
     const [showAnswer, setShowAnswer] = useState(false);
     const [gameOver, setGameOver] = useState(false);
 
+    // Speech helper
+    const playWordSound = (wordStr) => {
+        if (!wordStr) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(wordStr);
+        utter.lang = 'hi-IN'; // Default to Hindi
+        utter.rate = 0.8;
+        window.speechSynthesis.speak(utter);
+    };
+
     useEffect(() => {
         axios.get('http://localhost:5001/api/missing-matra/levels')
             .then(res => {
@@ -76,6 +86,7 @@ const MissingMatraFill = () => {
             // Correct
             setScore(prev => prev + selectedLevel.pointsPerCorrect);
             setShowAnswer(true);
+            playWordSound(currentWord.combined);
 
             // Auto advance
             setTimeout(() => {
@@ -194,6 +205,14 @@ const MissingMatraFill = () => {
                     )}
 
                     <div className="mmf-word-display">
+                        <button 
+                            className="mmf-sound-btn" 
+                            onClick={() => playWordSound(currentWord.combined)}
+                            title="Play word sound"
+                            style={{ border: 'none', background: 'transparent', fontSize: '2rem', cursor: 'pointer', marginRight: '10px' }}
+                        >
+                            🔊
+                        </button>
                         {showAnswer ? (
                             <motion.span initial={{ scale: 0.5 }} animate={{ scale: 1 }} style={{ color: '#22c55e' }}>
                                 {currentWord.combined}

@@ -26,6 +26,7 @@ import SwaraGame from './components/swara/SwaraGame';
 import SwaraMemoryGame from './components/swara/SwaraMemoryGame';
 import ConsonantQuiz from './components/consonantQuiz/ConsonantQuiz';
 import TraceVowelGame from './components/traceVowel/TraceVowelGame';
+import StrokeRecorder from './components/traceVowel/StrokeRecorder';
 import ScavengerHub from './components/scavenger/ScavengerHub';
 import ScavengerGame from './components/scavenger/ScavengerGame';
 import VarnamalGame from './components/VarnamalGame';
@@ -103,6 +104,7 @@ function App() {
 
           {/* Trace the Vowel */}
           <Route path="/trace-vowel" element={<TraceVowelGame />} />
+          <Route path="/stroke-recorder" element={<StrokeRecorder />} />
 
           {/* Scavenger Hunt */}
           <Route path="/scavenger" element={<ScavengerHub />} />
