@@ -11,6 +11,7 @@ import {
   Dimensions
 } from 'react-native';
 import axios from 'axios';
+import * as Speech from 'expo-speech';
 import { API_BASE_URL, API_TIMEOUT } from '../config';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -31,6 +32,13 @@ export default function MissingMatraFill({ navigation, route }) {
   const [isWrong, setIsWrong] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
   const [gameOver, setGameOver] = useState(false);
+
+  // Speech helper
+  const playWordSound = (wordStr) => {
+    if (!wordStr) return;
+    Speech.stop(); // Stop any currently playing speech
+    Speech.speak(wordStr, { language: 'hi-IN', rate: 0.8 });
+  };
 
   const shakeAnim = useRef(new Animated.Value(0)).current;
   const correctScale = useRef(new Animated.Value(0.5)).current;
@@ -104,6 +112,7 @@ export default function MissingMatraFill({ navigation, route }) {
       setScore(prev => prev + selectedLevel.pointsPerCorrect);
       setShowAnswer(true);
       triggerCorrectPop();
+      playWordSound(currentWord.combined);
 
       setTimeout(() => {
         setShowAnswer(false);
@@ -230,18 +239,26 @@ export default function MissingMatraFill({ navigation, route }) {
             <Text style={styles.wordEmoji}>{currentWord.emoji}</Text>
           )}
 
-          <View style={styles.wordDisplay}>
-            {showAnswer ? (
-              <Animated.Text style={[styles.wordFullText, styles.wordCorrect, { transform: [{ scale: correctScale }] }]}>
-                {currentWord.combined}
-              </Animated.Text>
-            ) : (
-              <View style={styles.wordParts}>
-                <Text style={styles.wordPartText}>{parts[0]}</Text>
-                <View style={styles.blankUnderline} />
-                <Text style={styles.wordPartText}>{parts[1]}</Text>
-              </View>
-            )}
+          <View style={styles.wordDisplayContainer}>
+            <TouchableOpacity 
+              style={styles.soundBtn}
+              onPress={() => playWordSound(currentWord.combined)}
+            >
+              <Text style={styles.soundBtnText}>🔊</Text>
+            </TouchableOpacity>
+            <View style={styles.wordDisplay}>
+              {showAnswer ? (
+                <Animated.Text style={[styles.wordFullText, styles.wordCorrect, { transform: [{ scale: correctScale }] }]}>
+                  {currentWord.combined}
+                </Animated.Text>
+              ) : (
+                <View style={styles.wordParts}>
+                  <Text style={styles.wordPartText}>{parts[0]}</Text>
+                  <View style={styles.blankUnderline} />
+                  <Text style={styles.wordPartText}>{parts[1]}</Text>
+                </View>
+              )}
+            </View>
           </View>
 
           <Text style={styles.meaningText}>{currentWord.meaning}</Text>
@@ -381,9 +398,22 @@ const styles = StyleSheet.create({
     fontSize: 70,
     marginBottom: 16,
   },
-  wordDisplay: {
+  wordDisplayContainer: {
+    flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 12,
+  },
+  soundBtn: {
+    padding: 10,
+    marginRight: 10,
+    backgroundColor: '#f3f4f6',
+    borderRadius: 50,
+  },
+  soundBtnText: {
+    fontSize: 24,
+  },
+  wordDisplay: {
+    alignItems: 'center',
   },
   wordParts: {
     flexDirection: 'row',
