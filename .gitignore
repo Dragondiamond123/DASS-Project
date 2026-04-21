@@ -14,6 +14,9 @@ Thumbs.db
 
 node_modules/
 .env
+
+
+
 dist/
 build/
 .cache/
@@ -21,4 +24,5 @@ build/
 android/build/
 ios/build/
 51_SRS.md
-
+docs/UseCaseDiagram.md
+latex.md
